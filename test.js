@@ -1,6 +1,6 @@
 const http = require('http');
 
-const API_URL = 'http://localhost:3000';
+const API_URL = 'http://localhost:3001';
 const SCRAPE_URL = 'https://example.com';
 
 async function scrape() {
@@ -10,7 +10,7 @@ async function scrape() {
 
     const options = {
         hostname: 'localhost',
-        port: 3000,
+        port: 3001,
         path: '/scrape',
         method: 'POST',
         headers: {

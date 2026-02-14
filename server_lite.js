@@ -2,7 +2,7 @@ const express = require('express');
 const { scrapePage, searchAndScrape } = require('./scraper');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 
 app.use(express.json());
 
@@ -57,6 +57,11 @@ async function processQueue() {
             result = await scrapePage(job.data.url);
         } else if (job.type === 'search-job') {
             result = await searchAndScrape(job.data.query);
+        }
+
+        // Check if result contains an error property (from graceful handling)
+        if (result && result.error) {
+            throw new Error(result.error);
         }
 
         job.result = result;

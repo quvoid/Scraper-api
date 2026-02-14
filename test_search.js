@@ -1,7 +1,8 @@
 const http = require('http');
 
-const API_URL = 'http://localhost:3000';
-const SEARCH_QUERY = 'latest tech trends 2025';
+const API_URL = 'http://localhost:3001';
+// Get search query from command line args or default
+const SEARCH_QUERY = process.argv[2] || 'latest tech trends 2025';
 
 async function search() {
     console.log(`Requesting search for: "${SEARCH_QUERY}"`);
@@ -10,7 +11,7 @@ async function search() {
 
     const options = {
         hostname: 'localhost',
-        port: 3000,
+        port: 3001,
         path: '/search',
         method: 'POST',
         headers: {
@@ -55,7 +56,9 @@ function pollJob(jobId) {
                     if (response.result) {
                         console.log(`Source URL: ${response.result.sourceUrl}`);
                         console.log(`Page Title: ${response.result.title}`);
-                        console.log(`Content Preview: ${response.result.content.substring(0, 200)}...`);
+                        if (response.result.content) {
+                            console.log(`Content Preview: ${response.result.content.substring(0, 200)}...`);
+                        }
                     } else {
                         console.log('No result data returned.');
                     }
